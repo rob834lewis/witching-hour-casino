@@ -24,3 +24,7 @@ The Witching Hour — a five-reel, three-row video slot.
 ## Status
 
 Early development.
+
+cd C:\Users\Mr_Vo\Documents\Python\projects\witching-hour-casino
+.\.venv\Scripts\Activate.ps1
+python -m casino.games.slots.engine
