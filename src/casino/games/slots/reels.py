@@ -77,8 +77,12 @@ def spin_reel(reel_strip):
 
     return visible_symbols
 
-def spin_slots():
-    return [spin_reel(reel) for reel in reels]
+def spin_slots(reel_strips=None):
+
+    if reel_strips is None:
+        reel_strips = reels
+
+    return [spin_reel(reel) for reel in reel_strips]
 
 def display_slots(results):
     for row in range(3):

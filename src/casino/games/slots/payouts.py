@@ -1,5 +1,5 @@
 from casino.games.slots.symbols import Symbol
-from casino.games.slots.paylines import count_matches
+from casino.games.slots.paylines import PAYLINES, count_matches, get_payline
 
 PAYTABLE = {
     Symbol.RAVEN: {
@@ -52,3 +52,15 @@ def calculate_payout(payline, bet):
     symbol = payline[0]
     payout_multiplier = PAYTABLE.get(symbol, {}).get(matches, 0)
     return bet * payout_multiplier
+
+def calculate_total_payout(results, bet_per_line, paylines=None):
+    total_payout = 0
+
+    if paylines is None:
+        paylines = PAYLINES
+
+    for pattern in paylines:
+        payline = get_payline(results, pattern)
+        total_payout += calculate_payout(payline, bet_per_line)
+
+    return total_payout

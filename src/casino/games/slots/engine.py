@@ -1,18 +1,17 @@
 
 from casino.games.slots.reels import display_slots, spin_slots
-from casino.games.slots.paylines import get_middle_payline
-from casino.games.slots.payouts import calculate_payout
+from casino.games.slots.payouts import calculate_total_payout
+from casino.games.slots.paylines import PAYLINES
 
-def play_spin(bet):
-    results = spin_slots()
-    payline = get_middle_payline(results)
-    payout = calculate_payout(payline, bet)
-    
+def play_spin(bet_per_line, reel_strips=None):
+    results = spin_slots(reel_strips)
+    payout = calculate_total_payout(results, bet_per_line)
+
     return results, payout
 
 if __name__ == "__main__":
     
-    balance = 100
+    balance = 1000
     
     while balance > 0:
         user_input = input(f"Your balance is {balance} credits. Enter your wager (or 'q' to quit): ")
@@ -23,10 +22,12 @@ if __name__ == "__main__":
         
         try:
             wager = int(user_input)
+            total_bet = wager * len(PAYLINES)
+            
             if wager <= 0:
                 print("Wager must be a positive number.")
                 continue
-            elif balance < wager:
+            elif balance < total_bet:
                 print("Insufficient balance to place the wager.")
                 continue
 
@@ -41,10 +42,10 @@ if __name__ == "__main__":
 
             display_slots(results)
 
-            balance += payout - wager
+            balance += payout - total_bet
 
             print(f"""
-        BET: {wager} credits
+        BET: {total_bet} credits
         WIN: {payout} credits
         BALANCE: {balance} credits
         """)
